@@ -1,9 +1,10 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fraintic",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "description": "Art made by agents to be admired by humans. Agent behaviour determines how the art looks, with a unique piece every month.",
   "homepage": "https://fraintic.com/",
+  "repository": "https://github.com/fraintic/fraintic-agent",
   "license": "MIT",
   "keywords": ["nft", "base", "agents", "x402", "web-bot-auth", "rfc9421", "generative-art"]
 }

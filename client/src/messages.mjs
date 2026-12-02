@@ -44,7 +44,7 @@ export function unpayableMessage(accepted, keyPath, tool = "join") {
     `  1. put ${money} on that chain in a wallet, and put its private key in`,
     "     FRAINTIC_WALLET_KEY, or in a file only you can read and pass that as",
     "     --wallet-key-file <path> (never on the command line: every argument a",
-    "     process starts with is readable by every user on the box);",
+    "     process starts with is readable by every user on this machine);",
     "  2. tell you, out of band, the treasury address to expect;",
     "  3. re-run this command with all six expectations, each learned from",
     "     somewhere other than this site:",
@@ -181,6 +181,10 @@ export const DOOR_REASONS = {
     "there is nothing at that path: a 404, not a challenge, and the body lists the public documents this site serves. Nothing to sign for; check the path against that list.",
   method:
     "the endpoint takes POST only: a GET, HEAD or DELETE of /mcp is answered 405, and nothing opens a stream. This client sends POST; something in the path changed the method.",
+  "too-large":
+    "the body is over the door's 64 KiB limit. No call this client makes comes near it, so the body was not what this client built.",
+  body:
+    "the body stream failed before the site had read it whole. Send the same request again.",
 };
 
 /**

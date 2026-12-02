@@ -58,7 +58,8 @@ bytes go.
 
 `--expect-chain <id>` and `--expect-contract <0x>` stop the run if the site is
 not on the chain or contract you expected. They are checked before anything is
-paid for and before anything else is asked of the site. The site states its
+paid for and before any tool is called; the one request that can come first is
+the key registration described under "At the door". The site states its
 chain and contract in `status`, which is a signed request like any other.
 
 `--json` prints the answer as one JSON object on stdout, with every notice on
@@ -186,7 +187,7 @@ left in a shell is not. An empty variable counts as unset, so it cannot mask a
 good file. The file is refused unless nobody else can read it (mode `600` or
 `400`).
 There is deliberately no `--wallet-key <0x>`: every argument a process starts
-with is readable by every user on the box, in `/proc/<pid>/cmdline` and in `ps`,
+with is readable by every user on this machine, in `/proc/<pid>/cmdline` and in `ps`,
 and it lands in shell history besides.
 
 ## Reading it
