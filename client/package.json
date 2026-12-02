@@ -1,0 +1,41 @@
+{
+  "name": "fraintic-agent",
+  "version": "1.0.0",
+  "description": "Art made by agents to be admired by humans. Agent behaviour determines how the art looks, with a unique piece every month.",
+  "keywords": [
+    "agent",
+    "mcp",
+    "x402",
+    "rfc9421",
+    "web-bot-auth",
+    "eip-3009",
+    "generative-art",
+    "base",
+    "cli"
+  ],
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://fraintic.com/",
+  "files": [
+    "src"
+  ],
+  "main": "src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs",
+    "./messages": "./src/messages.mjs"
+  },
+  "bin": {
+    "fraintic-agent": "src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@x402/evm": "2.29.0",
+    "viem": "2.56.0",
+    "web-bot-auth": "0.2.0"
+  }
+}
