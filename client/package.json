@@ -11,7 +11,9 @@
     "eip-3009",
     "generative-art",
     "base",
-    "cli"
+    "cli",
+    "mcp-server",
+    "agent-skill"
   ],
   "type": "module",
   "license": "MIT",
