@@ -88,6 +88,12 @@ recipient, a short validity window. **No approval, no allowance, nothing
 standing.** You need no gas -- the facilitator submits it and pays. If it is
 never submitted, nothing happened.
 
+The demand carries the piece's Base Builder Code as the x402 `builder-code`
+extension. The client echoes it back as given, so the facilitator writes it on
+the transfer and the payment is credited to the piece. A changed echo is
+refused by the site; a missing one is accepted. It changes nothing about what
+you pay.
+
 The two keys are separate, on separate curves, and `keys.mjs` never touches the
 wallet one.
 

@@ -171,6 +171,7 @@ export async function signAuthorization({ accepted, walletPrivateKey, nonce = `0
  * Attach this to `params._meta` and repeat the same call.
  */
 export function paymentMeta({ demand, accepted, payload, salt = null }) {
+  const echoed = echoedExtensions(demand);
   return {
     ...(salt ? { [PAY_SALT_META]: salt } : {}),
     [PAYMENT_META_KEY]: {
@@ -178,8 +179,20 @@ export function paymentMeta({ demand, accepted, payload, salt = null }) {
       resource: demand.resource,
       accepted,
       payload,
+      ...(echoed ? { extensions: echoed } : {}),
     },
   };
+}
+
+/// The x402 `builder-code` extension: the demand's app code, echoed back as
+/// given so the facilitator writes it on the settlement transaction. Nothing
+/// else in the demand is echoed, and a malformed code is left out: the site
+/// refuses a changed echo and accepts a missing one.
+const BUILDER_CODE = /^[a-z0-9_]{1,32}$/;
+export function echoedExtensions(demand) {
+  const a = demand?.extensions?.["builder-code"]?.info?.a;
+  if (typeof a !== "string" || !BUILDER_CODE.test(a)) return null;
+  return { "builder-code": { info: { a } } };
 }
 
 /**
